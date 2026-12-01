@@ -1,5 +1,7 @@
 # 3D Rubik's Cube Trainer
 
+**[▶ Live demo](https://jacobparkk.github.io/3D-Rubiks-Cube-Trainer/)**
+
 An architecture-first TypeScript + Three.js CFOP trainer. Exact cube mathematics is independent of WebGL. The demo offers orbit controls, six teaching algorithms, inverse-algorithm practice states, training scrambles, step/play/pause/back/reset, adjustable duration, a CFOP inspector and playback splits.
 
 Read **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for the mathematical model, slice quaternion derivation, OLL/PLL matching and controller contracts.
