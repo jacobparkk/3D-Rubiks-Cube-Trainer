@@ -39,4 +39,13 @@ el('scramble').onclick=()=>{
   // Training scramble, not an official uniform random-state scramble.
   const solution=inverse(parse(moves.join(' '))).map(m=>m.token).join(' ');el<HTMLTextAreaElement>('algorithm').value=solution;load(new Cube().algorithm(parse(moves.join(' '))),solution);
 };
-let previous=performance.now();function animate(now:number){const dt=now-previous;previous=now;playback.tick(dt);view?.render();requestAnimationFrame(animate);}document.addEventListener('visibilitychange',()=>{if(document.hidden)playback.pause();previous=performance.now();});choose();requestAnimationFrame(animate);
+let previous=performance.now();function animate(now:number){
+  // Schedule first so one bad frame can never stop the loop.
+  requestAnimationFrame(animate);
+  // A rAF timestamp is the frame's start time and can be earlier than a performance.now()
+  // taken just before it (initial load, returning to the tab). Playback.tick rejects negative
+  // deltas, so clamp here instead of letting the throw kill rendering.
+  const dt=Math.max(0,now-previous);previous=Math.max(previous,now);
+  try{playback.tick(dt);}catch(e){console.error(e);}
+  view?.render();
+}document.addEventListener('visibilitychange',()=>{if(document.hidden)playback.pause();previous=performance.now();});choose();requestAnimationFrame(animate);
